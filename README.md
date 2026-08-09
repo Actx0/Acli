@@ -17,8 +17,6 @@ Set environment variables (no local config file in v1):
 ```bash
 export ACTX0_ACCESS_KEY="your-access-key"
 export ACTX0_WORKSPACE_ID="your-workspace-id"
-# optional
-export ACTX0_BASE_URL="https://actx0.com"
 ```
 
 You can also pass `--access-key`, `--workspace-id`, and `--base-url` on any command.
