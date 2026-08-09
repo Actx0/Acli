@@ -44,7 +44,7 @@ func NewMessageListCmd() *cobra.Command {
 			if err := requireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -81,7 +81,7 @@ func NewMessageGetCmd() *cobra.Command {
 			if err := requireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -113,7 +113,7 @@ func NewMessageCreateCmd() *cobra.Command {
 			if err := requireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -150,7 +150,7 @@ func NewMessageSearchCmd() *cobra.Command {
 			if err := requireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -185,7 +185,7 @@ func NewMessageDeleteCmd() *cobra.Command {
 			if err := requireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}

@@ -31,7 +31,7 @@ func NewPromptListCmd() *cobra.Command {
 		Use:   "list",
 		Short: "List prompts",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -62,7 +62,7 @@ func NewPromptGetCmd() *cobra.Command {
 		Short: "Get prompt info by ID",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -91,7 +91,7 @@ func NewPromptCreateCmd() *cobra.Command {
 			if content == "" {
 				return fmt.Errorf("--content is required")
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -122,7 +122,7 @@ func NewPromptDeleteCmd() *cobra.Command {
 		Short: "Delete a prompt",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -143,7 +143,7 @@ func NewPromptGetByNameCmd() *cobra.Command {
 		Short: "Get a prompt version by name/handle",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -184,7 +184,7 @@ func NewPromptVersionsListCmd() *cobra.Command {
 		Short: "List prompt versions",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -215,7 +215,7 @@ func NewPromptVersionsGetCmd() *cobra.Command {
 		Short: "Get a prompt version",
 		Args:  cobra.ExactArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -245,7 +245,7 @@ func NewPromptVersionsCreateCmd() *cobra.Command {
 			if content == "" {
 				return fmt.Errorf("--content is required")
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -273,7 +273,7 @@ func NewPromptVersionsDeleteCmd() *cobra.Command {
 		Short: "Delete a prompt version",
 		Args:  cobra.ExactArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}

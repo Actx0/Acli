@@ -31,7 +31,7 @@ func NewKnowledgeListCmd() *cobra.Command {
 		Use:   "list",
 		Short: "List documents",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -68,7 +68,7 @@ func NewKnowledgeUploadCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -102,7 +102,7 @@ func NewKnowledgeSearchCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -132,7 +132,7 @@ func NewKnowledgeDeleteCmd() *cobra.Command {
 		Short: "Delete a document",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -158,7 +158,7 @@ func NewKnowledgeExistsCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}

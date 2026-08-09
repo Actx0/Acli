@@ -35,7 +35,7 @@ func NewMemoryListCmd() *cobra.Command {
 			if err := requireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -72,7 +72,7 @@ func NewMemoryGetCmd() *cobra.Command {
 			if err := requireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -104,7 +104,7 @@ func NewMemoryAddCmd() *cobra.Command {
 			if err := requireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -141,7 +141,7 @@ func NewMemorySearchCmd() *cobra.Command {
 			if err := requireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -176,7 +176,7 @@ func NewMemoryUpdateCmd() *cobra.Command {
 			if err := requireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -209,7 +209,7 @@ func NewMemoryDeleteCmd() *cobra.Command {
 			if err := requireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}

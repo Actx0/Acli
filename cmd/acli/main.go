@@ -18,7 +18,11 @@ var (
 )
 
 func main() {
-	cli.SetVersionInfo(version, commit, date, builtBy)
+	cli.Version = version
+	cli.Commit = commit
+	cli.Date = date
+	cli.BuildBy = builtBy
+
 	if err := cli.Execute(); err != nil {
 		os.Exit(1)
 	}

@@ -29,7 +29,7 @@ func NewAgentListCmd() *cobra.Command {
 		Use:   "list",
 		Short: "List agents",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -60,7 +60,7 @@ func NewAgentGetCmd() *cobra.Command {
 		Short: "Get an agent",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -89,7 +89,7 @@ func NewAgentCreateCmd() *cobra.Command {
 		Short: "Create an agent",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -117,7 +117,7 @@ func NewAgentUpdateCmd() *cobra.Command {
 		Short: "Update an agent",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -145,7 +145,7 @@ func NewAgentDeleteCmd() *cobra.Command {
 		Short: "Delete an agent",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}

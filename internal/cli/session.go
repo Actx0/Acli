@@ -47,7 +47,7 @@ func NewSessionListCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -85,7 +85,7 @@ func NewSessionGetCmd() *cobra.Command {
 			if agentID == "" {
 				return fmt.Errorf("--agent-id is required")
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -132,7 +132,7 @@ func NewSessionCreateCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -174,7 +174,7 @@ func NewSessionUpdateCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}
@@ -213,7 +213,7 @@ func NewSessionDeleteCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			client, err := newClient(true)
+			client, err := NewClient(true)
 			if err != nil {
 				return err
 			}

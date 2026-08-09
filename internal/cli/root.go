@@ -15,20 +15,7 @@ var (
 	accessKey   string
 	workspaceID string
 	baseURL     string
-
-	versionValue = "dev"
-	commitValue  = "none"
-	dateValue    = "unknown"
-	builtByValue = "manual"
 )
-
-// SetVersionInfo sets build metadata injected via ldflags.
-func SetVersionInfo(version, commit, date, builtBy string) {
-	versionValue = version
-	commitValue = commit
-	dateValue = date
-	builtByValue = builtBy
-}
 
 var rootCmd = &cobra.Command{
 	Use:           "acli",
@@ -62,24 +49,4 @@ func init() {
 	rootCmd.AddCommand(NewSessionCmd())
 	rootCmd.AddCommand(NewMessageCmd())
 	rootCmd.AddCommand(NewMemoryCmd())
-}
-
-func NewVersionCmd() *cobra.Command {
-	return &cobra.Command{
-		Use:   "version",
-		Short: "Print acli version",
-		RunE: func(cmd *cobra.Command, args []string) error {
-			info := map[string]string{
-				"version": versionValue,
-				"commit":  commitValue,
-				"date":    dateValue,
-				"builtBy": builtByValue,
-			}
-			if jsonOutput {
-				return printJSON(info)
-			}
-			fmt.Printf("acli %s (commit=%s date=%s builtBy=%s)\n", versionValue, commitValue, dateValue, builtByValue)
-			return nil
-		},
-	}
 }

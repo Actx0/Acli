@@ -17,21 +17,21 @@ const (
 	envBaseURL     = "ACTX0_BASE_URL"
 )
 
-func resolveAccessKey() string {
+func ResolveAccessKey() string {
 	if strings.TrimSpace(accessKey) != "" {
 		return strings.TrimSpace(accessKey)
 	}
 	return strings.TrimSpace(os.Getenv(envAccessKey))
 }
 
-func resolveWorkspaceID() string {
+func ResolveWorkspaceID() string {
 	if strings.TrimSpace(workspaceID) != "" {
 		return strings.TrimSpace(workspaceID)
 	}
 	return strings.TrimSpace(os.Getenv(envWorkspaceID))
 }
 
-func resolveBaseURL() string {
+func ResolveBaseURL() string {
 	if strings.TrimSpace(baseURL) != "" {
 		return strings.TrimSpace(baseURL)
 	}
@@ -41,13 +41,13 @@ func resolveBaseURL() string {
 	return ""
 }
 
-func newClient(requireWorkspace bool) (*gctx0.Client, error) {
-	key := resolveAccessKey()
+func NewClient(requireWorkspace bool) (*gctx0.Client, error) {
+	key := ResolveAccessKey()
 	if key == "" {
 		return nil, fmt.Errorf("%s is required (or pass --access-key)", envAccessKey)
 	}
 
-	ws := resolveWorkspaceID()
+	ws := ResolveWorkspaceID()
 	if requireWorkspace && ws == "" {
 		return nil, fmt.Errorf("%s is required (or pass --workspace-id)", envWorkspaceID)
 	}
@@ -58,7 +58,7 @@ func newClient(requireWorkspace bool) (*gctx0.Client, error) {
 	if ws != "" {
 		opts = append(opts, gctx0.WithWorkspaceId(ws))
 	}
-	if u := resolveBaseURL(); u != "" {
+	if u := ResolveBaseURL(); u != "" {
 		opts = append(opts, gctx0.WithBaseURL(u))
 	}
 

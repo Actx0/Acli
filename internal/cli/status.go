@@ -15,9 +15,9 @@ func NewStatusCmd() *cobra.Command {
 		Use:   "status",
 		Short: "Check API health and credential presence",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			keySet := resolveAccessKey() != ""
-			wsSet := resolveWorkspaceID() != ""
-			base := resolveBaseURL()
+			keySet := ResolveAccessKey() != ""
+			wsSet := ResolveWorkspaceID() != ""
+			base := ResolveBaseURL()
 			if base == "" {
 				base = "https://actx0.com"
 			}
@@ -37,7 +37,7 @@ func NewStatusCmd() *cobra.Command {
 				return fmt.Errorf("%s is not set", envAccessKey)
 			}
 
-			client, err := newClient(false)
+			client, err := NewClient(false)
 			if err != nil {
 				return err
 			}
@@ -71,7 +71,7 @@ func NewMeCmd() *cobra.Command {
 		Use:   "me",
 		Short: "Show the current access-key principal",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			client, err := newClient(false)
+			client, err := NewClient(false)
 			if err != nil {
 				return err
 			}
