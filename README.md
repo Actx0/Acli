@@ -1,4 +1,4 @@
-# acli
+# Actx0 cli
 
 Command-line tool for the [Actx0](https://actx0.com) platform. Built on the Go client [`github.com/Actx0/Gctx0`](https://github.com/Actx0/Gctx0).
 
