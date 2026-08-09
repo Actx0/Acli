@@ -40,7 +40,7 @@ func NewAgentListCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(listed)
+				return PrintJSON(listed)
 			}
 			fmt.Printf("total=%d limit=%d offset=%d\n", listed.Total, listed.Limit, listed.Offset)
 			for _, agent := range listed.Agents {
@@ -71,7 +71,7 @@ func NewAgentGetCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(agent)
+				return PrintJSON(agent)
 			}
 			fmt.Printf("id=%s name=%s status=%s handle=%s\n", agent.ID, agent.Name, agent.Status, agent.Handle)
 			if agent.Description != "" {
@@ -100,7 +100,7 @@ func NewAgentCreateCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(agent)
+				return PrintJSON(agent)
 			}
 			fmt.Printf("created id=%s name=%s\n", agent.ID, agent.Name)
 			return nil
@@ -128,7 +128,7 @@ func NewAgentUpdateCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(agent)
+				return PrintJSON(agent)
 			}
 			fmt.Printf("updated id=%s name=%s\n", agent.ID, agent.Name)
 			return nil
@@ -154,7 +154,7 @@ func NewAgentDeleteCmd() *cobra.Command {
 			if err := client.Agent.Delete(context.Background(), args[0]); err != nil {
 				return err
 			}
-			return printOK("deleted " + args[0])
+			return PrintOK("deleted " + args[0])
 		},
 	}
 }

@@ -25,7 +25,7 @@ func NewSessionCmd() *cobra.Command {
 }
 
 func sessionLookup(externalID string, labels []string) (gctx0.SessionLookup, error) {
-	parsed, err := parseLabels(labels)
+	parsed, err := ParseLabels(labels)
 	if err != nil {
 		return gctx0.SessionLookup{}, err
 	}
@@ -58,7 +58,7 @@ func NewSessionListCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(listed)
+				return PrintJSON(listed)
 			}
 			fmt.Printf("total=%d limit=%d offset=%d\n", listed.Total, listed.Limit, listed.Offset)
 			for _, s := range listed.Sessions {
@@ -105,7 +105,7 @@ func NewSessionGetCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(session)
+				return PrintJSON(session)
 			}
 			fmt.Printf("id=%s status=%s title=%s external_id=%s\n", session.ID, session.Status, session.Title, session.ExternalID)
 			return nil
@@ -143,7 +143,7 @@ func NewSessionCreateCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(session)
+				return PrintJSON(session)
 			}
 			fmt.Printf("created id=%s title=%s\n", session.ID, session.Title)
 			return nil
@@ -170,7 +170,7 @@ func NewSessionUpdateCmd() *cobra.Command {
 			if err != nil {
 				return err
 			}
-			newLabels, err := parseLabels(setLabels)
+			newLabels, err := ParseLabels(setLabels)
 			if err != nil {
 				return err
 			}
@@ -185,7 +185,7 @@ func NewSessionUpdateCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(session)
+				return PrintJSON(session)
 			}
 			fmt.Printf("updated id=%s title=%s\n", session.ID, session.Title)
 			return nil
@@ -222,7 +222,7 @@ func NewSessionDeleteCmd() *cobra.Command {
 			if err := client.Session.Delete(context.Background(), agentID, lookup); err != nil {
 				return err
 			}
-			return printOK("deleted session")
+			return PrintOK("deleted session")
 		},
 	}
 	cmd.Flags().StringVar(&agentID, "agent-id", "", "agent id")

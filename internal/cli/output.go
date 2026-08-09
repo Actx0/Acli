@@ -10,21 +10,21 @@ import (
 	"strings"
 )
 
-func printJSON(v any) error {
+func PrintJSON(v any) error {
 	enc := json.NewEncoder(os.Stdout)
 	enc.SetIndent("", "  ")
 	return enc.Encode(v)
 }
 
-func printOK(msg string) error {
+func PrintOK(msg string) error {
 	if jsonOutput {
-		return printJSON(map[string]string{"status": "ok", "message": msg})
+		return PrintJSON(map[string]string{"status": "ok", "message": msg})
 	}
 	fmt.Println(msg)
 	return nil
 }
 
-func parseLabels(pairs []string) (map[string]string, error) {
+func ParseLabels(pairs []string) (map[string]string, error) {
 	if len(pairs) == 0 {
 		return nil, nil
 	}

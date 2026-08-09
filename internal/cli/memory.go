@@ -46,7 +46,7 @@ func NewMemoryListCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(listed)
+				return PrintJSON(listed)
 			}
 			fmt.Printf("total=%d limit=%d offset=%d\n", listed.Total, listed.Limit, listed.Offset)
 			for _, m := range listed.Memories {
@@ -83,7 +83,7 @@ func NewMemoryGetCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(memory)
+				return PrintJSON(memory)
 			}
 			fmt.Printf("id=%s kind=%s\n%s\n", memory.ID, memory.Kind, memory.Content)
 			return nil
@@ -118,7 +118,7 @@ func NewMemoryAddCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(memory)
+				return PrintJSON(memory)
 			}
 			fmt.Printf("created id=%s kind=%s\n", memory.ID, memory.Kind)
 			return nil
@@ -152,7 +152,7 @@ func NewMemorySearchCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(results)
+				return PrintJSON(results)
 			}
 			for _, hit := range results.Results {
 				fmt.Printf("%.4f\t%s\t%s\t%s\n", hit.Score, hit.ID, hit.Kind, hit.Text)
@@ -187,7 +187,7 @@ func NewMemoryUpdateCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(memory)
+				return PrintJSON(memory)
 			}
 			fmt.Printf("updated id=%s kind=%s\n", memory.ID, memory.Kind)
 			return nil
@@ -218,7 +218,7 @@ func NewMemoryDeleteCmd() *cobra.Command {
 			if err := client.Memory.Delete(context.Background(), agentID, sessionID, args[0]); err != nil {
 				return err
 			}
-			return printOK("deleted " + args[0])
+			return PrintOK("deleted " + args[0])
 		},
 	}
 	cmd.Flags().StringVar(&agentID, "agent-id", "", "agent id")

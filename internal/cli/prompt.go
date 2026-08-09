@@ -42,7 +42,7 @@ func NewPromptListCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(listed)
+				return PrintJSON(listed)
 			}
 			fmt.Printf("total=%d limit=%d offset=%d\n", listed.Total, listed.Limit, listed.Offset)
 			for _, p := range listed.Prompts {
@@ -73,7 +73,7 @@ func NewPromptGetCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(info)
+				return PrintJSON(info)
 			}
 			fmt.Printf("prompt_id=%s name=%s handle=%s versions=%d\n", info.PromptID, info.Name, info.Handle, info.VersionCount)
 			return nil
@@ -104,7 +104,7 @@ func NewPromptCreateCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(info)
+				return PrintJSON(info)
 			}
 			fmt.Printf("created prompt_id=%s name=%s\n", info.PromptID, info.Name)
 			return nil
@@ -131,7 +131,7 @@ func NewPromptDeleteCmd() *cobra.Command {
 			if err := client.Prompt.Delete(context.Background(), args[0]); err != nil {
 				return err
 			}
-			return printOK("deleted " + args[0])
+			return PrintOK("deleted " + args[0])
 		},
 	}
 }
@@ -154,7 +154,7 @@ func NewPromptGetByNameCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(prompt)
+				return PrintJSON(prompt)
 			}
 			fmt.Printf("id=%s name=%s version=%d production=%v\n", prompt.ID, prompt.Name, prompt.Version, prompt.Production)
 			fmt.Println(prompt.Content)
@@ -195,7 +195,7 @@ func NewPromptVersionsListCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(listed)
+				return PrintJSON(listed)
 			}
 			fmt.Printf("total=%d limit=%d offset=%d\n", listed.Total, listed.Limit, listed.Offset)
 			for _, v := range listed.Versions {
@@ -226,7 +226,7 @@ func NewPromptVersionsGetCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(prompt)
+				return PrintJSON(prompt)
 			}
 			fmt.Printf("id=%s version=%d production=%v\n", prompt.ID, prompt.Version, prompt.Production)
 			fmt.Println(prompt.Content)
@@ -256,7 +256,7 @@ func NewPromptVersionsCreateCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(prompt)
+				return PrintJSON(prompt)
 			}
 			fmt.Printf("created id=%s version=%d\n", prompt.ID, prompt.Version)
 			return nil
@@ -282,7 +282,7 @@ func NewPromptVersionsDeleteCmd() *cobra.Command {
 			if err := client.Prompt.DeleteVersion(context.Background(), args[0], args[1]); err != nil {
 				return err
 			}
-			return printOK("deleted " + args[1])
+			return PrintOK("deleted " + args[1])
 		},
 	}
 }

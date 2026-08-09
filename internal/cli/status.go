@@ -32,7 +32,7 @@ func NewStatusCmd() *cobra.Command {
 				out["ok"] = false
 				out["error"] = envAccessKey + " is not set"
 				if jsonOutput {
-					return printJSON(out)
+					return PrintJSON(out)
 				}
 				return fmt.Errorf("%s is not set", envAccessKey)
 			}
@@ -48,7 +48,7 @@ func NewStatusCmd() *cobra.Command {
 				out["ok"] = false
 				out["error"] = err.Error()
 				if jsonOutput {
-					_ = printJSON(out)
+					_ = PrintJSON(out)
 					return err
 				}
 				return err
@@ -57,7 +57,7 @@ func NewStatusCmd() *cobra.Command {
 			out["ok"] = true
 			out["health"] = health
 			if jsonOutput {
-				return printJSON(out)
+				return PrintJSON(out)
 			}
 			fmt.Printf("ok base_url=%s access_key=set workspace_id=%s\n", base, map[bool]string{true: "set", false: "unset"}[wsSet])
 			fmt.Printf("health=%v\n", health)
@@ -82,7 +82,7 @@ func NewMeCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(me)
+				return PrintJSON(me)
 			}
 			fmt.Printf("principal_type=%s\n", me.PrincipalType)
 			fmt.Printf("access_key_id=%s name=%s workspace_id=%s\n", me.AccessKey.ID, me.AccessKey.Name, me.AccessKey.WorkspaceID)

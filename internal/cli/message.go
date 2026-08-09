@@ -55,7 +55,7 @@ func NewMessageListCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(listed)
+				return PrintJSON(listed)
 			}
 			fmt.Printf("total=%d limit=%d offset=%d\n", listed.Total, listed.Limit, listed.Offset)
 			for _, m := range listed.Messages {
@@ -92,7 +92,7 @@ func NewMessageGetCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(msg)
+				return PrintJSON(msg)
 			}
 			fmt.Printf("id=%s role=%s\n%s\n", msg.ID, msg.Role, msg.Content)
 			return nil
@@ -127,7 +127,7 @@ func NewMessageCreateCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(msg)
+				return PrintJSON(msg)
 			}
 			fmt.Printf("created id=%s role=%s\n", msg.ID, msg.Role)
 			return nil
@@ -161,7 +161,7 @@ func NewMessageSearchCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(results)
+				return PrintJSON(results)
 			}
 			for _, hit := range results.Results {
 				fmt.Printf("%.4f\t%s\t%s\t%s\n", hit.Score, hit.ID, hit.Role, hit.Text)
@@ -194,7 +194,7 @@ func NewMessageDeleteCmd() *cobra.Command {
 			if err := client.Message.Delete(context.Background(), agentID, sessionID, args[0]); err != nil {
 				return err
 			}
-			return printOK("deleted " + args[0])
+			return PrintOK("deleted " + args[0])
 		},
 	}
 	cmd.Flags().StringVar(&agentID, "agent-id", "", "agent id")

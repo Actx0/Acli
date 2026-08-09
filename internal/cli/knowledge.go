@@ -42,7 +42,7 @@ func NewKnowledgeListCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(listed)
+				return PrintJSON(listed)
 			}
 			fmt.Printf("total=%d limit=%d offset=%d\n", listed.Total, listed.Limit, listed.Offset)
 			for _, doc := range listed.Documents {
@@ -64,7 +64,7 @@ func NewKnowledgeUploadCmd() *cobra.Command {
 		Short: "Upload a document",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			parsed, err := parseLabels(labels)
+			parsed, err := ParseLabels(labels)
 			if err != nil {
 				return err
 			}
@@ -79,7 +79,7 @@ func NewKnowledgeUploadCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(doc)
+				return PrintJSON(doc)
 			}
 			fmt.Printf("uploaded id=%s status=%s filename=%s\n", doc.ID, doc.Status, doc.Filename)
 			return nil
@@ -98,7 +98,7 @@ func NewKnowledgeSearchCmd() *cobra.Command {
 		Short: "Search documents",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			parsed, err := parseLabels(labels)
+			parsed, err := ParseLabels(labels)
 			if err != nil {
 				return err
 			}
@@ -113,7 +113,7 @@ func NewKnowledgeSearchCmd() *cobra.Command {
 				return err
 			}
 			if jsonOutput {
-				return printJSON(results)
+				return PrintJSON(results)
 			}
 			for _, hit := range results.Results {
 				fmt.Printf("%.4f\t%s\t%s\n", hit.Score, hit.DocumentID, hit.Text)
@@ -141,7 +141,7 @@ func NewKnowledgeDeleteCmd() *cobra.Command {
 			if err := client.Knowledge.Delete(context.Background(), args[0]); err != nil {
 				return err
 			}
-			return printOK("deleted " + args[0])
+			return PrintOK("deleted " + args[0])
 		},
 	}
 }
@@ -154,7 +154,7 @@ func NewKnowledgeExistsCmd() *cobra.Command {
 		Short: "Check whether an equivalent document already exists",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			parsed, err := parseLabels(labels)
+			parsed, err := ParseLabels(labels)
 			if err != nil {
 				return err
 			}
@@ -170,9 +170,9 @@ func NewKnowledgeExistsCmd() *cobra.Command {
 			}
 			if jsonOutput {
 				if doc == nil {
-					return printJSON(map[string]any{"exists": false})
+					return PrintJSON(map[string]any{"exists": false})
 				}
-				return printJSON(map[string]any{"exists": true, "document": doc})
+				return PrintJSON(map[string]any{"exists": true, "document": doc})
 			}
 			if doc == nil {
 				fmt.Println("exists=false")

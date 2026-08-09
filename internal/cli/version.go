@@ -28,7 +28,7 @@ func NewVersionCmd() *cobra.Command {
 				"buildBy": BuildBy,
 			}
 			if jsonOutput {
-				return printJSON(info)
+				return PrintJSON(info)
 			}
 			fmt.Printf("acli %s (commit=%s date=%s buildBy=%s)\n", Version, Commit, Date, BuildBy)
 			return nil

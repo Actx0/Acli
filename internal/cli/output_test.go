@@ -8,7 +8,7 @@ import (
 )
 
 func TestParseLabels(t *testing.T) {
-	got, err := parseLabels([]string{"env=prod", "team=platform"})
+	got, err := ParseLabels([]string{"env=prod", "team=platform"})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -16,7 +16,7 @@ func TestParseLabels(t *testing.T) {
 		t.Fatalf("unexpected labels: %#v", got)
 	}
 
-	if _, err := parseLabels([]string{"bad"}); err == nil {
+	if _, err := ParseLabels([]string{"bad"}); err == nil {
 		t.Fatal("expected error for invalid label")
 	}
 }
