@@ -24,7 +24,7 @@ func NewMessageCmd() *cobra.Command {
 	return cmd
 }
 
-func requireAgentSession(agentID, sessionID string) error {
+func RequireAgentSession(agentID, sessionID string) error {
 	if agentID == "" {
 		return fmt.Errorf("--agent-id is required")
 	}
@@ -41,7 +41,7 @@ func NewMessageListCmd() *cobra.Command {
 		Use:   "list",
 		Short: "List messages",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := requireAgentSession(agentID, sessionID); err != nil {
+			if err := RequireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
 			client, err := NewClient(true)
@@ -78,7 +78,7 @@ func NewMessageGetCmd() *cobra.Command {
 		Short: "Get a message",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := requireAgentSession(agentID, sessionID); err != nil {
+			if err := RequireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
 			client, err := NewClient(true)
@@ -110,7 +110,7 @@ func NewMessageCreateCmd() *cobra.Command {
 		Short: "Create a message",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := requireAgentSession(agentID, sessionID); err != nil {
+			if err := RequireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
 			client, err := NewClient(true)
@@ -147,7 +147,7 @@ func NewMessageSearchCmd() *cobra.Command {
 		Short: "Search messages",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := requireAgentSession(agentID, sessionID); err != nil {
+			if err := RequireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
 			client, err := NewClient(true)
@@ -182,7 +182,7 @@ func NewMessageDeleteCmd() *cobra.Command {
 		Short: "Delete a message",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := requireAgentSession(agentID, sessionID); err != nil {
+			if err := RequireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
 			client, err := NewClient(true)

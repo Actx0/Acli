@@ -32,7 +32,7 @@ func NewMemoryListCmd() *cobra.Command {
 		Use:   "list",
 		Short: "List memories",
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := requireAgentSession(agentID, sessionID); err != nil {
+			if err := RequireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
 			client, err := NewClient(true)
@@ -69,7 +69,7 @@ func NewMemoryGetCmd() *cobra.Command {
 		Short: "Get a memory",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := requireAgentSession(agentID, sessionID); err != nil {
+			if err := RequireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
 			client, err := NewClient(true)
@@ -101,7 +101,7 @@ func NewMemoryAddCmd() *cobra.Command {
 		Short: "Add a memory",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := requireAgentSession(agentID, sessionID); err != nil {
+			if err := RequireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
 			client, err := NewClient(true)
@@ -138,7 +138,7 @@ func NewMemorySearchCmd() *cobra.Command {
 		Short: "Search memories",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := requireAgentSession(agentID, sessionID); err != nil {
+			if err := RequireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
 			client, err := NewClient(true)
@@ -173,7 +173,7 @@ func NewMemoryUpdateCmd() *cobra.Command {
 		Short: "Update a memory",
 		Args:  cobra.ExactArgs(2),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := requireAgentSession(agentID, sessionID); err != nil {
+			if err := RequireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
 			client, err := NewClient(true)
@@ -206,7 +206,7 @@ func NewMemoryDeleteCmd() *cobra.Command {
 		Short: "Delete a memory",
 		Args:  cobra.ExactArgs(1),
 		RunE: func(cmd *cobra.Command, args []string) error {
-			if err := requireAgentSession(agentID, sessionID); err != nil {
+			if err := RequireAgentSession(agentID, sessionID); err != nil {
 				return err
 			}
 			client, err := NewClient(true)
