@@ -7,6 +7,7 @@ import (
 	"context"
 	"fmt"
 
+	"github.com/Actx0/Gctx0"
 	"github.com/spf13/cobra"
 )
 
@@ -95,7 +96,7 @@ func NewAgentCreateCmd() *cobra.Command {
 			}
 			defer client.Close()
 
-			agent, err := client.Agent.Create(context.Background(), args[0], description)
+			agent, err := client.Agent.Create(context.Background(), args[0], description, gctx0.AgentWriteOptions{})
 			if err != nil {
 				return err
 			}
@@ -123,7 +124,7 @@ func NewAgentUpdateCmd() *cobra.Command {
 			}
 			defer client.Close()
 
-			agent, err := client.Agent.Update(context.Background(), args[0], name, description)
+			agent, err := client.Agent.Update(context.Background(), args[0], name, description, gctx0.AgentWriteOptions{})
 			if err != nil {
 				return err
 			}

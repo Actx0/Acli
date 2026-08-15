@@ -19,7 +19,7 @@ func NewStatusCmd() *cobra.Command {
 			wsSet := ResolveWorkspaceID() != ""
 			base := ResolveBaseURL()
 			if base == "" {
-				base = "https://actx0.com"
+				base = "https://app.actx0.com"
 			}
 
 			out := map[string]any{
