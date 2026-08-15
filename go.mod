@@ -3,7 +3,7 @@ module github.com/Actx0/Acli
 go 1.25.4
 
 require (
-	github.com/Actx0/Gctx0 v0.0.0-20260815222050-bfc9bc3aff9f
+	github.com/Actx0/Gctx0 v0.1.2
 	github.com/spf13/cobra v1.10.2
 )
 
